@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="row">
+
+    {% set entries = craft.entries.section('team').all() %}
+
+    {% if element.teamCategory|length > 1 %}
+      <div class="col-12 col-md-3 form">
+
+        {% include "_partials/filter" with { items: element.teamCategory.all() } %}
+
+      </div>
+    {% endif %}
+
+    <div class="col-12 {{ element.teamCategory|length > 1 ? 'col-md-9' }}">
+      <div class="row filter-items">
+
+
+
+        {% for item in entries %}
+          <div class="col-12 col-md-6 col-lg-4 item {{ element.teamCategory|length < 2 ? 'col-lg-3' }}" data-category="0,{{ item.teamCategory.all()|map(category => category.id)|join(',') }}">
+            {% include "_partials/team" %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>

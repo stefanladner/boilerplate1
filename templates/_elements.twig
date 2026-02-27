@@ -1,0 +1,32 @@
+{% extends "_index" %}
+{% block content %}
+
+  {% if entry is defined and entry.elements|length %}
+    {% for element in entry.elements.all() %}
+
+      {% set type = element.type.handle|replace('element') %}
+      {% set type = type|lower|slice(0, 1) ~ type|slice(1) %}
+
+      {% set classList = "element element-#{type} element-#{element.id} element-#{loop.index}" %}
+
+      {% if element.styles|length %}
+        {% set styles = element.styles|join(' ') %}
+        {% set classList = classList ~ ' ' ~ styles %}
+      {% endif %}
+
+      <section id="section-{{ element.id }}" class="{{ classList }}" aria-labelledby="heading-{{ loop.index }}" role="region">
+        {% include "_elements/"~type with { count: loop.index, type: type, heading: loop.index == 1 ? 1 : 2 } %}
+      </section>
+
+    {% endfor %}
+  {% else %}
+
+    {% if entry is defined and entry.hasDescendants() %}
+      {% redirect entry.getChildren().one().url %}
+    {% else %}
+      {% include "_includes/404" %}
+    {% endif %}
+
+  {% endif %}
+
+{% endblock %}

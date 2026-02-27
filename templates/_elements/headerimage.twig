@@ -1,0 +1,32 @@
+{% set thumb = {
+  mode: 'crop',
+  width: 1920,
+  height: 1080,
+  quality: 100,
+  position: 'center-center',
+  format: 'webp'
+} %}
+
+<div class="header-image {{ entry.isHomepage() ? 'big' }}">
+  {% if element.image.one().kind == 'image' %}
+    <img loading="lazy" src="{{ element.image.one().getUrl(thumb) }}" alt="{{ element.image.one().title }}">
+  {% elseif element.image.one().kind == 'video' %}
+    <video autoplay loop muted playsinline>
+      <source src="{{ element.image.one().getUrl() }}" type="video/mp4">
+    </video>
+  {% endif %}
+
+  {% if element.title|length %}
+    <div class="container">
+      <div class="row">
+        <div class="col-12 d-flex justify-content-end align-items-center">
+          <div class="caption">
+            <svg width="560" height="560" viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 142.5V5H555V555H5V417.5" stroke="white" stroke-width="10"/></svg>
+            {% include "_partials/heading" with { headline: element.title } %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+</div>

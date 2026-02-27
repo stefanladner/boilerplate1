@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-12">
+      {% include "_partials/article" %}
+    </div>
+  </div>
+
+  <div class="row item-row">
+    {% for item in element.textBoxes.all() %}
+
+      <div class="col-12 col-md-6 col-lg-{{ element.textBoxes|length == 2 ? 6 : (element.textBoxes|length == 4 ? 6 : 4) }} item-outer">
+        <div class="item">
+          <h{{ heading + 1 }}>{{ item.title }}</h{{ heading + 1 }}>
+          {{ item.body }}
+        </div>
+      </div>
+
+    {% endfor %}
+  </div>
+
+</div>

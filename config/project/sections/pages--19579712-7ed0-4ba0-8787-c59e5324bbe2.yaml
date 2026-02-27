@@ -1,0 +1,24 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: feb268a9-c5cd-4dc6-9502-7ca968af881f # Seite
+handle: pages
+maxAuthors: 1
+name: Seiten
+previewTargets:
+  -
+    label: 'Primary entry page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0690f409-d4ed-4dc1-b8d8-ced3704389f3: # test
+    enabledByDefault: true
+    hasUrls: true
+    template: _elements
+    uriFormat: '{parent.uri}/{slug}'
+structure:
+  maxLevels: null
+  uid: 9cdab159-3cca-44b6-889a-ab89b91b0903
+type: structure

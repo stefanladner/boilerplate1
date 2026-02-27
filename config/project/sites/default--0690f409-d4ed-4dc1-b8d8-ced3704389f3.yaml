@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: en
+name: test
+primary: true
+siteGroup: 0ed856bb-c50b-4d74-aa20-2b89e90fdd80 # test
+sortOrder: 1

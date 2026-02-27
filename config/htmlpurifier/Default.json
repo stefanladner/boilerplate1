@@ -1,0 +1,17 @@
+{
+  "Attr.AllowedFrameTargets": [
+    "_blank"
+  ],
+  "Attr.EnableID": true,
+  "HTML.AllowedComments": [
+    "pagebreak"
+  ],
+  "HTML.SafeIframe": true,
+  "HTML.ForbiddenElements": [
+    "span"
+  ],
+  "HTML.ForbiddenAttributes": [
+    "style"
+  ],
+  "URI.SafeIframeRegexp": "%^(https?:)?//(www.youtube.com/embed/|player.vimeo.com/video/)%"
+}

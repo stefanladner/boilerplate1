@@ -1,0 +1,24 @@
+{#<div class="callToAction-container {{ element.team|length ? 'has-team' }}" style="background-color: {{ element.color }};"></div>#}
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center justify-content-start text-container" style="padding-left: calc((100% - 1500px) / 2); background-color: {{ element.color }};">
+        {% include "_partials/article" %}
+      </div>
+      {% if element.team|length %}
+        <div class="col-12 col-md-7 col-lg-6 team-container">
+
+          <div class="swiper team-swiper">
+            <div class="swiper-wrapper">
+              {% for item in element.team.all() %}
+                <div class="swiper-slide">
+                  {% include "_partials/team" %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+      {% endif %}
+    </div>
+  </div>

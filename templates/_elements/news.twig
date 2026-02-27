@@ -1,0 +1,93 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-9">
+      {% include "_partials/article" %}
+    </div>
+    {% if element.switch == 0 %}
+    <div class="col-12 col-md-3 d-none d-md-flex justify-content-end align-items-center gap-4">
+        <div class="swiper-button-prev">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="23.5" fill="white" fill-opacity="0.8" stroke="#007FA0"/>
+            <path d="M28 33L19 24L28 15L28 17.0504L21.0511 24L28 30.9501L28 33Z" fill="#007FA0"/>
+          </svg>
+        </div>
+        <div class="swiper-button-next">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="23.5" fill="white" stroke="#007FA0"/>
+            <path d="M20 15L29 24L20 33V30.9496L26.9489 24L20 17.0499V15Z" fill="#007FA0"/>
+          </svg>
+        </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="row">
+
+    {# display news overview #}
+    {% if element.switch == 1 %}
+
+      {% set entries = craft.entries.section('news').all() %}
+      {% set categories = craft.categories.group('news').relatedTo(entries).all() %}
+
+      <div class="col-12 col-md-3">
+
+        {% include "_partials/filter" with { items: categories } %}
+
+      </div>
+      <div class="col-12 col-md-9">
+
+        <div class="row filter-items">
+        {% for item in entries %}
+
+          <div class="col-12 item" data-category="0,{{ item.newsCategory.all()|map(category => category.id)|join(',') }}">
+          {% include "_partials/news" %}
+          </div>
+
+        {% endfor %}
+        </div>
+
+      </div>
+
+    {# display news slider #}
+    {% else %}
+
+      <div class="col-12">
+      <div class="swiper news-swiper">
+        <div class="swiper-wrapper">
+
+          {% set items = craft.entries.section('news').all() %}
+          {% for item in items %}
+
+            <div class="swiper-slide">
+              {% include "_partials/news" %}
+            </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+  {% if element.switch == 0 %}
+    <div class="row d-md-none mt-5">
+      <div class="col-12 d-flex d-md-none justify-content-between align-items-center">
+        <div class="swiper-button-prev">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="23.5" fill="white" fill-opacity="0.8" stroke="#007FA0"/>
+            <path d="M28 33L19 24L28 15L28 17.0504L21.0511 24L28 30.9501L28 33Z" fill="#007FA0"/>
+          </svg>
+        </div>
+        <div class="swiper-button-next">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="23.5" fill="white" stroke="#007FA0"/>
+            <path d="M20 15L29 24L20 33V30.9496L26.9489 24L20 17.0499V15Z" fill="#007FA0"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+</div>

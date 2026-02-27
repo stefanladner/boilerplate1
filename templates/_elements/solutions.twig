@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="row">
+
+    {% include "_partials/subtitle" %}
+
+    <div class="col-12 col-md-9">
+
+      <ul>
+      {% for item in element.solutions.all() %}
+        <li><a href="" data-id="{{ item.id }}">{{ item.title }}</a></li>
+      {% endfor %}
+      </ul>
+
+      <div class="overlays">
+        {% for item in element.solutions.all() %}
+          <div class="overlay" data-overlay-id="{{ item.id }}" style="background-image:url({{ item.image.one().url ?? '' }})">
+
+            <svg class="close" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M27.3333 12L28 12.6667L20.6663 19.9997L28 27.3333L27.3333 28L19.9997 20.6663L12.6667 28L12 27.3333L19.3332 19.9997L12 12.6667L12.6667 12L19.9997 19.3332L27.3333 12Z" fill="white"/>
+            </svg>
+
+            <div class="container">
+              <div class="row">
+
+                <div class="col-12">
+                  <h2>{{ item.title }}</h2>
+                  {{ item.body }}
+                </div>
+
+                {% for box in item.textBoxes.all() %}
+                  <div class="col-12 col-md-3 item">
+                    <h3>{{ box.title }}</h3>
+                    {{ box.body }}
+
+{#                    <a href="{{ box.href }}">{{ box.href.label }}</a>#}
+
+                  </div>
+                {% endfor %}
+
+                {% if item.href %}
+                  <div class="col-12">
+                    <a href="{{ item.href }}" class="btn btn-secondary">{{ item.href.label }}</a>
+                  </div>
+                {% endif %}
+
+              </div>
+            </div>
+
+          </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% script with { type: 'module' } %}
+
+    $('.element-solutions ul li a').click(function (e) {
+      e.preventDefault();
+      var id = $(this).data('id');
+      $('.element-solutions .overlay').removeClass('active');
+      $('.element-solutions .overlay[data-overlay-id="' + id + '"]').addClass('active');
+    });
+
+    $('.element-solutions .overlay .close').click(function () {
+      $('.element-solutions .overlay').removeClass('active');
+    });
+
+{% endscript %}

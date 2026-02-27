@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-9">
+      {% include "_partials/article" %}
+    </div>
+  </div>
+
+  <div class="row">
+
+    {% set entries = craft.entries.section('jobs').all() %}
+    {% set categories = craft.categories.group('jobs').relatedTo(entries).all() %}
+
+    <div class="col-12 col-md-3">
+
+      {% include "_partials/filter" with { items: categories } %}
+
+    </div>
+    <div class="col-12 col-md-9">
+
+      <div class="row filter-items">
+        {% for item in entries %}
+
+          <div class="col-12 item" data-category="0,{{ item.jobCategory.all()|map(category => category.id)|join(',') }}">
+            {% include "_partials/jobs" %}
+          </div>
+
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</div>

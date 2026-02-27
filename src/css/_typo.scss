@@ -1,0 +1,134 @@
+
+// headings
+
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 4.5rem);
+    font-size: 4.5rem;
+    color: var(--color-dark-tint-2);
+    line-height: 1.1;
+    margin: 0 0 1rem 0;
+    hyphens: auto;
+  }
+  h2 {
+    font-size: 3rem;
+    color: var(--color-dark-tint-2);
+    margin: 0 0 1rem 0;
+    line-height: 1.1;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 1.5rem);
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--color-dark-tint-2);
+    font-weight: 300;
+    position: sticky;
+    top: 10rem;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+// paragraphs, text
+
+  p {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin: 1rem 0;
+    color: var(--color-dark-tint-2);
+    font-weight: 300;
+    &.leadtext, &.lead {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      color: var(--color-dark-tint-2);
+      font-weight: 300;
+      margin: 0 0 1rem 0;
+      hyphens: auto;
+
+    }
+  }
+  b, strong {
+    font-weight: bold;
+  }
+
+// links
+
+  a {
+    text-decoration: none;
+
+    &:hover {}
+    &:active {}
+    &:focus {}
+
+  }
+
+// lists
+
+  ul, ol, dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+// iframes
+iframe {
+    width: 100%;
+    aspect-ratio: 16 /9;
+}
+
+// tables
+
+  table {
+    thead {
+      th {
+
+      }
+    }
+    tbody {
+      tr {
+        td {
+
+        }
+      }
+    }
+  }
+
+// buttons
+
+  .btn {
+    display: inline-flex;
+    transition: var(--transition);
+    padding: .33rem 1.75rem;
+    border-radius: var(--border-radius);
+    font-weight: 400;
+    margin-right: 1rem;
+    margin-top: .5rem;
+
+    &:hover {
+      box-shadow: inset 0 0 0 4px var(--color-bright-tint-1)
+    }
+
+    &.btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      &:hover {
+        background-color: var(--color-dark-tint-2);
+      }
+    }
+
+    &.btn-secondary {
+      background-color: var(--color-white);
+      color: var(--color-primary);
+      border: 1px solid var(--color-grey-light);
+      &:hover {
+        border-color: transparent;
+      }
+    }
+
+  }

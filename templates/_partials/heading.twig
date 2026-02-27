@@ -1,0 +1,9 @@
+{% if headline|length %}
+
+  {% if heading is not defined %}
+    {% set heading = 1 %}
+  {% endif %}
+
+  <h{{ heading }}>{{ headline|raw }}</h{{ heading }}>
+
+{% endif %}

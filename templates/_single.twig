@@ -1,0 +1,8 @@
+{% extends "_index" %}
+{% block content %}
+
+  <section class="element element-{{ entry.section.handle }} element-1 odd">
+    {% include "_singles/" ~ entry.section.handle with { count: 1, heading: "1" } %}
+  </section>
+
+{% endblock %}

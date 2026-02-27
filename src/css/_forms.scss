@@ -1,0 +1,56 @@
+.form {
+
+  --fui-primary-color: var(--color-primary);
+  --fui-border-color: var(--color-primary);
+  --fui-border-radius: 4px;
+  --fui-focus-border-color: var(--color-primary);
+  --fui-focus-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  --fui-primary-color-hover: var(--color-primary);
+
+  --fui-check-label-width: .8rem;
+  --fui-check-label-height: .8rem;
+
+  --fui-check-label-padding-left: 1.33rem;
+  --fui-check-label-top: 0px;
+
+  --fui-input-font-size: .8rem;
+  --fui-field-gutter: 1.5rem;
+
+  h2 {
+    color: var(--color-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+
+  label {
+
+    &.fui-checkbox-label {
+      font-size: .8rem;
+      line-height: 1.2;
+    }
+
+  }
+
+  .fui-checkbox input:checked+label:before {
+    background-image: none;
+  }
+
+  .fui-checkbox input:checked+label:after {
+    content: '';
+    background: transparent;
+    display: block;
+    left: -3px;
+    top: calc(var(--fui-check-label-top) - 3px);
+    position: absolute;
+    height: calc(var(--fui-check-label-height) + 6px);
+    width: calc(var(--fui-check-label-width) + 6px);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--fui-check-check-border-radius);
+  }
+
+  .fui-btn-wrapper {
+    justify-content: end;
+  }
+
+}

@@ -1,0 +1,29 @@
+<div class="container">
+
+  {% set thumb = {
+    width: 800,
+    height: 600,
+    mode: 'crop',
+    quality: 80,
+    position: 'center-center'
+  } %}
+
+  {% set heading = 3 %}
+
+  {% for item in element.listing.all() %}
+    <div class="row item-row">
+      <div class="col-12 col-md-4">
+        {% if item.image|length %}
+        <div class="image">
+          <img loading="lazy" src="{{ item.image.one().getUrl(thumb) }}" alt="{{ item.image.one().title }}" />
+        </div>
+        {% endif %}
+      </div>
+      <div class="col-12 col-md-8 d-flex justify-content-start align-items-start">
+        {% include "_partials/article" with { element: item} %}
+      </div>
+
+    </div>
+  {% endfor %}
+
+</div>

@@ -1,0 +1,21 @@
+{% set thumb = {
+  width: 1400,
+  height: 800,
+  mode: 'crop',
+  quality: 80,
+  position: 'center-center'
+} %}
+
+<div class="{{ entry.isHomepage() ? 'container-fluid' : 'container' }}">
+  <div class="row">
+    <div class="col-12 {{ entry.isHomepage() ? 'col-md-10 offset-md-2' : 'col-md-12' }} d-flex align-items-end justify-content-end">
+      <div class="embed-container" data-embed="{{ element.youtubeId }}" style="background-image:url('{{ element.image.one().getUrl(thumb) }}');">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="39.5" fill="black" fill-opacity="0.41" stroke="white"/>
+          <path d="M53.75 40L31.25 52.9904L31.25 27.0096L53.75 40Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+

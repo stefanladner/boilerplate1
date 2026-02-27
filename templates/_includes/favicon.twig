@@ -1,0 +1,55 @@
+{#
+
+favicon generator
+- add favicon to global entries in the backend
+- to change icon sizes, adjust the sizesIcon array
+
+#}
+
+{% cache globally %}
+  {%- if company.favicon|length %}
+    <link rel="icon" href="{{ company.favicon.one().url }}"/>
+    {%- set sizesIcon = [192, 48, 32, 16] %}
+    {%- set sizesAppleTouch = [180] %}
+    {%- for faviconSize in sizesIcon %}
+      {% set icon = company.favicon.one() %}
+      {% set shorterEdge = icon.width > icon.height ? icon.height : icon.width %}
+      {% if shorterEdge >= faviconSize %}
+        {%- set faviconTransform = {
+          width: faviconSize,
+          height: faviconSize,
+          quality: 100,
+          position: 'center-center',
+          format: 'png',
+        } %}
+
+        {{tag('link', {
+          rel: 'icon',
+          sizes: faviconSize~'x'~faviconSize,
+          type: 'image/png',
+          href: icon.getUrl(faviconTransform),
+        }) }}
+      {%- endif %}
+    {% endfor %}
+
+    {%- for faviconSize in sizesAppleTouch %}
+      {% set icon = company.favicon.one() %}
+      {% set shorterEdge = icon.width > icon.height ? icon.height : icon.width %}
+      {% if shorterEdge >= faviconSize %}
+        {% set faviconTransform = {
+          width: faviconSize,
+          height: faviconSize,
+          quality: 100,
+          position: 'center-center',
+          format: 'png',
+        } %}
+
+        {{tag('link', {
+          rel: 'apple-touch-icon',
+          sizes: faviconSize~'x'~faviconSize,
+          href: icon.getUrl(faviconTransform),
+        }) }}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcache %}

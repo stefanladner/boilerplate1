@@ -1,0 +1,95 @@
+dateModified: 1772178437
+email:
+  fromEmail: ladner@diff.ch
+  fromName: test
+  transportType: craft\mail\transportadapters\Sendmail
+meta:
+  __names__:
+    0ed856bb-c50b-4d74-aa20-2b89e90fdd80: test # test
+    71e7ef5f-a5db-4c89-bcd6-a036885dcd13: 'Contact Form' # Contact Form
+    86cab89a-3b16-4767-83e3-900455548a97: New # New
+    0690f409-d4ed-4dc1-b8d8-ced3704389f3: test # test
+    19579712-7ed0-4ba0-8787-c59e5324bbe2: Seiten # Seiten
+    a68896d8-4d84-4011-892a-23332b02b5f8: Simple # Simple
+    feb268a9-c5cd-4dc6-9502-7ca968af881f: Seite # Seite
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 3.0.0.0
+  diffbase:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+    settings:
+      apiKey: c1c4cf16c6ae53de73daa370edb46374bb1a5d47b9b05abff9a9f4113d34e824
+  formie:
+    edition: standard
+    enabled: true
+    licenseKey: PF5WEB7WD87803HM3MHGYKDD
+    schemaVersion: 3.4.12
+    settings:
+      ajaxTimeout: 10
+      alertEmails: null
+      allowPublicVolumes: true
+      defaultDateDisplayType: calendar
+      defaultDateTime: null
+      defaultDateValueOption: ''
+      defaultEmailTemplate: ''
+      defaultExportFolder: '@storage/formie-export'
+      defaultFileUploadVolume: ''
+      defaultFormTemplate: ''
+      defaultInstructionsPosition: verbb\formie\positions\AboveInput
+      defaultLabelPosition: verbb\formie\positions\AboveInput
+      defaultPage: forms
+      emptyValuePlaceholder: 'No response.'
+      enableBackSubmission: true
+      enableCsrfValidationForGuests: true
+      enableLargeFieldStorage: false
+      enableUnloadWarning: true
+      filterIntegrationMapping: true
+      includeDraftElementUsage: false
+      includeRevisionElementUsage: false
+      maxIncompleteSubmissionAge: 30
+      maxSentNotificationsAge: 30
+      outputConsoleMessages: true
+      pdfPaperOrientation: portrait
+      pdfPaperSize: letter
+      pluginName: Formulare
+      queuePriority: null
+      saveSpam: true
+      sendEmailAlerts: false
+      sentNotifications: true
+      setOnlyCurrentPagePayload: false
+      spamBehaviour: showSuccess
+      spamBehaviourMessage: ''
+      spamEmailNotifications: false
+      spamKeywords: ''
+      spamLimit: 500
+      submissionsBehaviour: all
+      useCssLayers: false
+      useQueueForIntegrations: false
+      useQueueForNotifications: false
+      validateCustomTemplates: true
+  minify:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+  vite:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+system:
+  edition: team
+  live: true
+  name: ''
+  retryDuration: null
+  schemaVersion: 5.9.0.8
+  timeZone: Europe/Zurich
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

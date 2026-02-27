@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <title>{{ siteName }}</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <!--[if mso]>
+    <noscript>
+      <xml>
+        <o:OfficeDocumentSettings>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+      </xml>
+    </noscript>
+    <![endif]-->
+    <style>
+        /* Custom styles! */
+        .email-wrapper {}
+        .email-header { }
+        .email-logo { }
+        .email-body { }
+        .email-footer { }
+        h1 {}
+        h2 {}
+        h3 {}
+        p { }
+        a { }
+        img { }
+    </style>
+  </head>
+  <body class="body" xml:lang="de">
+
+  <div role="article" aria-roledescription="email" aria-label="email name" lang="de" dir="ltr" style="font-size:medium; font-size:max(16px, 1rem)">
+    <div class="email-wrapper">
+      <div class="email-header">
+        <img
+            class="email-logo"
+            src="{{ baseUrl }}{{ company.logo.one().url }}"
+            width="140"
+            alt="{{ siteName }}">
+      </div>
+      <div class="email-body">
+        {{ body }}
+      </div>
+      <div class="email-footer">
+        © {{ now.format('Y') }}, <a href="{{ siteUrl }}">{{ siteName }}</a>
+      </div>
+    </div>
+  </div>
+
+  </body>
+</html>

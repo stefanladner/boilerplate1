@@ -1,0 +1,72 @@
+<div class="facts-container" style="background-image:url('{{ element.image.one().url ?? '' }}');">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h{{ heading }}>{{ element.title }}</h{{ heading }}>
+      </div>
+    </div>
+
+    <div class="row item-row">
+      {% for item in element.textBoxes.all() %}
+
+        <div class="col-12 col-md-6 col-lg-3 item-outer">
+          <div class="item">
+            <h{{ heading + 1 }}>{{ item.title }}</h{{ heading + 1 }}>
+            {{ item.body }}
+          </div>
+        </div>
+
+      {% endfor %}
+    </div>
+
+    <div class="row">
+      <div class="col-12 col-md-5 quote">
+        <p>{{ element.leadtext }}</p>
+      </div>
+      <div class="col-12 col-md-6 offset-md-1 facts">
+        <div class="row">
+        {% for item in element.facts.all() %}
+          <div class="col-6 fact">
+            <span data-number="{{ item.number }}">0</span>
+            <p>{{ item.title }}</p>
+          </div>
+        {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% script with { type: 'module' } %}
+    $(document).ready(function() {
+        function isElementInViewport(el) {
+            var rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        function countUp() {
+            $('.facts span').each(function() {
+                var $this = $(this);
+                if (isElementInViewport(this) && !$this.hasClass('counted')) {
+                    $this.addClass('counted');
+                    $({ Counter: 0 }).animate({ Counter: $this.data('number') }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function() {
+                            $this.text(Math.ceil(this.Counter));
+                        }
+                    });
+                }
+            });
+        }
+
+        $(window).on('scroll', countUp);
+        countUp(); // Initial check
+    });
+{% endscript %}

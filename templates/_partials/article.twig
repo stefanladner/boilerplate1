@@ -1,0 +1,13 @@
+{%- set headline = element.title ?? '' %}
+{%- set body     = element.body ?? '' %}
+
+{%- if headline|length or body|length %}
+  <article>
+    {% if headline|length  %}
+      <header>
+        {% include "_partials/heading" %}
+      </header>
+    {% endif %}
+    {% include "_partials/body" %}
+  </article>
+{%- endif %}

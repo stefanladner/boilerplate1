@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="row">
+
+    <div class="col-12">
+      <h{{ heading }}>{{ element.title }}</h{{ heading }}>
+    </div>
+
+    {% if element.images|length > 1 %}
+
+      <div class="col-12 col-md-8">
+        <img loading="lazy" class="image-one" src="{{ element.images[0].url }}" alt="{{ element.images[0].title }}">
+      </div>
+      <div class="col-12 col-md-4">
+        <img loading="lazy" class="image-two" src="{{ element.images[1].url }}" alt="{{ element.images[1].title }}">
+      </div>
+
+    {% endif %}
+
+  </div>
+</div>
+
+
+<script>
+
+document.addEventListener('scroll', function() {
+    const imageOne = document.querySelector('.image-one');
+    const imageTwo = document.querySelector('.image-two');
+    const scrollPosition = window.scrollY;
+    const windowHeight = window.innerHeight;
+
+    if (imageOne) {
+        const imageOneRect = imageOne.getBoundingClientRect();
+        if (imageOneRect.top < windowHeight && imageOneRect.bottom > 0) {
+            imageOne.style.transform = `translateY(${scrollPosition * -0.05}px)`;
+            // imageOne.style.transition = 'transform 0.5s ease-out';
+        }
+    }
+
+    if (imageTwo) {
+        const imageTwoRect = imageTwo.getBoundingClientRect();
+        if (imageTwoRect.top < windowHeight && imageTwoRect.bottom > 0) {
+            imageTwo.style.transform = `translateY(${scrollPosition * 0.05}px)`;
+            // imageTwo.style.transition = 'transform 0.5s ease-out';
+        }
+    }
+});
+
+</script>
+
+

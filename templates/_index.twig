@@ -1,0 +1,71 @@
+{%- minify -%}
+
+  {% header "X-Frame-Options: SAMEORIGIN" %}
+  {% set classList = 'd-flex flex-column site-' ~ currentSite.handle ~ ' group-' ~ currentSite.group|ascii|lower|id %}
+  {% if entry is defined %}
+    {% set classList = classList ~ ' entry-'~ entry.id ~' type-'~ entry.type %}
+    {% if entry.isHomepage() %}
+      {% set classList = classList ~ ' isHome' %}
+    {% endif %}
+  {% elseif category is defined %}
+    {% set classList = classList ~ ' category-'~ category.id ~' group-'~ category.group.handle %}
+  {% endif %}
+  {% if craft.app.request.isMobileBrowser(true) %}
+    {% set classList = classList ~ ' isMobile' %}
+  {% endif %}
+  {% set classList = classList ~ ' os-'~ craft.app.request.clientOs|lower %}
+  {% if entry is not defined and category is defined %}
+    {% set entry = category %}
+  {% endif %}
+
+  <!DOCTYPE html>
+  <!--
+
+        .o8   o8o   .o88o.  .o88o.
+       "888   `"'   888 `"  888 `"
+   .oooo888  oooo  o888oo  o888oo
+  d88' `888  `888   888     888
+  888   888   888   888     888
+  888   888   888   888     888    .o.
+  `YBbada5S" o888o o888o   o888o   Y8P
+
+  -->
+<html class="no-js" lang="{{ craft.app.language|slice(0,2) }}">
+  <head>
+
+    <title>{{ title is defined and title|length ? title : systemName }}</title>
+    <base href="{{ siteUrl }}" />
+    <link rel="home" href="{{ siteUrl }}" />
+
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="theme-color" content="#ffffff" />
+
+
+    {%- include "_includes/seo" %}
+    {%- include "_includes/favicon" %}
+
+    <link rel="stylesheet" href="https://use.typekit.net/ygx4bqt.css">
+
+    {{ craft.vite.script('/src/index.js', false) }}
+
+  </head>
+  <body class="{{ classList }}" data-ua="{{craft.app.request.userAgent }}">
+
+    <header class="main" role="banner" aria-label="Main header">
+      {% include "_includes/header" %}
+    </header>
+
+    <main id="main" aria-label="Main content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer aria-label="Footer" role="contentinfo">
+      {% include "_includes/footer" %}
+    </footer>
+
+  </body>
+</html>
+
+{%- endminify -%}

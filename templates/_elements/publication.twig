@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-7 d-flex align-items-center">
+      {% include "_partials/article" %}
+    </div>
+    <div class="col-12 col-md-5">
+
+      {% include "_partials/downloads" with { item: element.publication.one() } %}
+
+{#      <div class="item">#}
+{#        <img class="logo" src="{{ company.logo.one().url }}" alt="{{ element.title }}" />#}
+{#        {{ element.file.one().title }}#}
+{#      </div>#}
+    </div>
+  </div>
+</div>
+
+<style>
+    .line {
+        position: absolute;
+        width: 2px;
+        height: 15px;
+        background-color: #D7D8DC;
+        border-radius: 50%;
+        z-index: -1;
+    }
+</style>

@@ -1,0 +1,24 @@
+<div class="container">
+
+  {% set thumb = {
+    width: 800,
+    height: 800,
+    mode: 'crop',
+    quality: 80,
+    position: 'center-center'
+  } %}
+
+  {% for item in element.listing.all() %}
+    <div class="row item-row {{ cycle(['', 'flex-row-reverse'], loop.index0) }}">
+      <div class="col-12 col-md-6 d-flex justify-content-start align-items-center">
+        {% include "_partials/article" with { element: item} %}
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="image">
+          <img loading="lazy" src="{{ item.image.one().getUrl(thumb) }}" alt="{{ item.image.one().title }}" />
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+
+</div>
